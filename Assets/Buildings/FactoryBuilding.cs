@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-public class FactoryBuilding : MonoBehaviour
+public class FactoryBuilding : MonoBehaviour, IClickable
 {
     public Factory facScriptable;
     float timer = 0;
@@ -10,6 +10,7 @@ public class FactoryBuilding : MonoBehaviour
     //Resource, amount stored
     public Dictionary<Resource, int> storage = new Dictionary<Resource, int>();
 
+    public List<CollectorBuilding> inputCols = new List<CollectorBuilding>();
     public bool display = false;
     bool active = false;
 
@@ -83,4 +84,6 @@ public class FactoryBuilding : MonoBehaviour
     {
         display = true;
     }
+
+    public void OnRightClick() { }
 }

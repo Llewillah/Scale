@@ -8,6 +8,7 @@ public enum TileState
 
 public class Tile : MonoBehaviour
 {
+    public Tile prevTile;
     Sprite sprite;
     public int x, y;
 

@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class CollectorBuilding : MonoBehaviour, IClickable
@@ -9,6 +8,8 @@ public class CollectorBuilding : MonoBehaviour, IClickable
 
     //Resource, amount stored
     public Dictionary<Resource, int> storage = new Dictionary<Resource, int>();
+
+    public List<FactoryBuilding> outputLocations = new List<FactoryBuilding>();
 
     public bool display = false;
     bool active = true;

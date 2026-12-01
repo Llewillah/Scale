@@ -1,6 +1,6 @@
-using JetBrains.Annotations;
 using System.Collections.Generic;
 using UnityEngine;
+
 
 public class Grid {
 
@@ -148,8 +148,9 @@ public class Grid {
         Stack<Tile> stack = new Stack<Tile>();
         stack.Push(grid[startX, startY]);
 
+        bool found = false;
         
-        while (stack.Count > 0) 
+        while (stack.Count > 0 && !found) 
         { 
             Tile cur = stack.Pop();
 
@@ -159,12 +160,13 @@ public class Grid {
             {
                 if (cur.x + 1 == endX && cur.y == endY) 
                 {
-                    return true;
+                    found = true;
                 }
 
                 if (grid[cur.x + 1, cur.y].curState == TileState.road) 
                 {
                     stack.Push(grid[cur.x + 1, cur.y]);
+                    grid[cur.x + 1, cur.y].prevTile = cur;
                 }
             }
 
@@ -172,12 +174,13 @@ public class Grid {
             {
                 if (cur.x - 1 == endX && cur.y == endY)
                 {
-                    return true;
+                    found = true;
                 }
 
                 if (grid[cur.x - 1, cur.y].curState == TileState.road)
                 {
                     stack.Push(grid[cur.x - 1, cur.y]);
+                    grid[cur.x - 1, cur.y].prevTile = cur;
                 }
             }
 
@@ -185,12 +188,13 @@ public class Grid {
             {
                 if (cur.y + 1 == endY && cur.x == endX)
                 {
-                    return true;
+                    found = true;
                 }
 
                 if (grid[cur.x, cur.y + 1].curState == TileState.road)
                 {
                     stack.Push(grid[cur.x, cur.y + 1]);
+                    grid[cur.x, cur.y + 1].prevTile = cur;
                 }
             }
 
@@ -198,16 +202,17 @@ public class Grid {
             {
                 if (cur.y - 1 == endY && cur.x == endX)
                 {
-                    return true;
+                    found = true;
                 }
 
                 if (grid[cur.x, cur.y - 1].curState == TileState.road)
                 {
                     stack.Push(grid[cur.x, cur.y - 1]);
+                    grid[cur.x, cur.y - 1].prevTile = cur;
                 }
             }
         }
 
-        return false;
+        return found;
     }
 }

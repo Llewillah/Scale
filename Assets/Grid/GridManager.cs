@@ -185,6 +185,15 @@ public class GridManager : MonoBehaviour
         
     }
 
+    public void AddConnection(CollectorBuilding col, FactoryBuilding fac) 
+    {
+        if (grid.TraverseRoad(col.transform.position, fac.transform.position)) 
+        {
+            col.outputLocations.Add(fac);
+            fac.inputCols.Add(col);
+        }
+    }
+
     public void BackButton() 
     { 
         state = BuildState.none;
@@ -203,4 +212,6 @@ public class GridManager : MonoBehaviour
 
         return 0;
     }
+
+    
 }
